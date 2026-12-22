@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor Lee (Chun Wing Lee) — Portfolio</title>
+  <meta name="description" content="Victor Lee (Chun Wing Lee) — AI Engineer & software builder in Hong Kong. Projects across AI, developer tools, creative tech, web apps, and systems engineering." />
+  <meta property="og:title" content="Victor Lee (Chun Wing Lee) — Portfolio" />
+  <meta property="og:description" content="AI Engineer & builder in Hong Kong. Open-source repositories, live interactive demos (including any2score), and technical experiments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cwlee-victor.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f5;
+      --fg: #0f172a;
+      --fg-secondary: #334155;
+      --muted: #64748b;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --accent-border: rgba(29, 78, 216, 0.24);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.10);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --fg: #f8fafc;
+      --fg-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --accent-border: rgba(96, 165, 250, 0.28);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Sticky Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-secondary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--fg);
+      background: var(--surface-subtle);
+    }
+
+    /* Main Shell */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 52px 20px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+    }
+    .eyebrow-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ok);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--fg);
+    }
+    .hero-cn {
+      font-size: clamp(16px, 2.4vw, 20px);
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 10px;
+      letter-spacing: 0;
+    }
+    .hero-lead {
+      margin: 0;
+      max-width: 680px;
+      font-size: 16.5px;
+      color: var(--fg-secondary);
+      line-height: 1.68;
+    }
+    .hero-lead strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      cursor: pointer;
+      transition: transform 120ms ease, background 140ms ease, border-color 140ms ease;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.22);
+    }
+    [data-theme="dark"] .btn-primary { color: #0b0f17; }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-sm {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .sec-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Filter + Search Toolbar */
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-bottom: 18px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 140ms ease;
+    }
+    .filter-btn:hover { color: var(--fg); border-color: var(--border-strong); }
+    .filter-btn.active {
+      background: var(--fg);
+      border-color: var(--fg);
+      color: var(--bg);
+    }
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.72;
+    }
+    .search-input {
+      height: 32px;
+      width: 220px;
+      max-width: 100%;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-live { background: var(--ok-soft); color: var(--ok); }
+    .badge-dev { background: var(--amber-soft); color: var(--amber); }
+    .badge-kind {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .badge-tag {
+      background: var(--surface-subtle);
+      color: var(--fg-secondary);
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    /* Featured Spotlight */
+    .spotlight {
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #6366f1);
+    }
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+      gap: 24px;
+    }
+    .spotlight h3 {
+      margin: 10px 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .spotlight p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: var(--fg-secondary);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .demo-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .demo-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .demo-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 140ms ease, transform 120ms ease;
+    }
+    .demo-link:hover {
+      border-color: var(--accent);
+      transform: translateX(2px);
+    }
+    .demo-link strong {
+      display: block;
+      font-size: 13px;
+      color: var(--fg);
+      line-height: 1.3;
+    }
+    .demo-link small {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .demo-arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Inline Collapsible Benchmark inside Spotlight */
+    .bench-drawer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+    .bench-drawer.open { display: block; }
+    .bench-drawer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .bench-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .bench-link:hover { text-decoration: underline; }
+    .bench-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 9px 22px;
+    }
+    .b-row {
+      display: grid;
+      grid-template-columns: 144px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .b-name {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--fg-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .b-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .b-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .b-fill.pi { background: #64748b; }
+    .b-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-align: right;
+      color: var(--fg);
+    }
+
+    /* Project Catalog Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .card-placeholder {
+      background: transparent;
+      border: 1px dashed var(--border-strong);
+      box-shadow: none;
+      justify-content: space-between;
+    }
+    .card-placeholder:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: var(--accent-border);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .card-type {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--fg-secondary);
+      line-height: 1.55;
+    }
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* Ultra-Minimalist Resume: Current Role + Education ONLY */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .resume-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .resume-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .entry {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .entry + .entry {
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 10px;
+    }
+    .entry-org {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--fg);
+    }
+    .entry-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .entry-role {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .entry-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .footer-links a:hover { color: var(--fg); }
+
+    @media (max-width: 820px) {
+      .spotlight-grid, .resume-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .search-input { width: 100%; }
+      main { padding-top: 34px; gap: 48px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .nav-wrap, .hero-cta, .catalog-controls, .demo-panel, .card-placeholder, .no-print { display: none !important; }
+      main { padding: 0; gap: 22px; max-width: none; }
+      .card, .resume-card, .spotlight { box-shadow: none !important; break-inside: avoid; }
+      .spotlight-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>cwlee-victor</span>
+      </a>
+      <div class="nav-links">
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#resume" data-i18n="navResume">Resume</a>
+        <a href="#contact" data-i18n="navContact">Links</a>
+      </div>
+      <div class="nav-actions">
+        <button id="btn-lang" class="pill-btn" type="button" title="Switch EN / 繁中">繁中</button>
+        <button id="btn-theme" class="pill-btn" type="button" title="Toggle Dark / Light">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-live"></span>
+        <span data-i18n="eyebrow">Hong Kong · AI Engineer · MSc CS @ HKU</span>
+      </div>
+      <h1>
+        Victor Lee<span class="hero-cn">Chun Wing Lee</span>
+      </h1>
+      <p class="hero-lead" data-i18n-html="heroLead">
+        Engineer &amp; builder shipping projects across <strong>AI &amp; ML</strong>, <strong>developer tools</strong>, <strong>creative &amp; interactive web</strong>, and <strong>systems engineering</strong> — open-source repos, live demos, and technical experiments.
+      </p>
+      <div class="hero-cta">
+        <a href="/any2score/" class="btn btn-primary" data-i18n="ctaDemo">Try any2score Live Demo →</a>
+        <a href="#projects" class="btn" data-i18n="ctaProjects">Browse Projects</a>
+        <a href="https://github.com/cwlee-victor" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/chun-wing-lee-work" target="_blank" rel="noopener" class="btn">LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <!-- Multi-Domain Project Hub -->
+    <section id="projects">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="projKicker">Project Hub</div>
+          <h2 class="sec-title" data-i18n="projTitle">Repositories &amp; Experiments</h2>
+          <p class="sec-sub" data-i18n="projSub">A growing catalog spanning diverse stacks, domains, and formats — from web apps and CLIs to ML research and hardware tooling.</p>
+        </div>
+      </div>
+
+      <!-- Dynamic Domain Filters + Search -->
+      <div class="catalog-controls">
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by domain"></div>
+        <input id="project-search" class="search-input" type="search" placeholder="Filter by keyword or stack..." />
+      </div>
+
+      <!-- Featured Project Spotlight: any2score -->
+      <article id="spotlight-card" class="spotlight">
+        <div class="spotlight-grid">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+              <span class="badge badge-live" data-i18n="featBadge">● Featured · Live Demo</span>
+              <span class="badge badge-kind" data-i18n="any2scoreKind">Web App &amp; CLI</span>
+              <span class="badge badge-tag">v0.2.0 · MIT</span>
+            </div>
+            <h3>any2score</h3>
+            <p data-i18n="any2scoreDesc">
+              Convert MusicXML, MIDI, Jianpu, web chord charts, and local audio into single-file offline HTML5 sheet music &amp; MuseScore 4 scores — with live transposition, Guitar/Ukulele diagrams, Bass/Treble clef, Web Audio playback, and smart A4 PDFs.
+            </p>
+            <div class="tags">
+              <span class="badge badge-tag">HTML5 SVG / Web Audio</span>
+              <span class="badge badge-tag">Python CLI &amp; MCP</span>
+              <span class="badge badge-tag">MusicXML / MIDI</span>
+              <span class="badge badge-tag">NumPy DSP</span>
+            </div>
+            <div class="card-actions">
+              <a href="/any2score/" class="btn btn-primary btn-sm" data-i18n="openSongbook">Open Interactive Songbook →</a>
+              <a href="https://github.com/cwlee-victor/any2score" target="_blank" rel="noopener" class="btn btn-sm">GitHub ↗</a>
+              <button id="btn-toggle-bench" type="button" class="btn btn-sm" data-i18n="toggleBenchOpen">10-Model Benchmark ▾</button>
+            </div>
+          </div>
+
+          <div class="demo-panel">
+            <div class="demo-panel-head">
+              <span data-i18n="demoHead">Public-Domain Live Scores</span>
+              <span>/any2score/</span>
+            </div>
+            <div class="demo-list">
+              <a class="demo-link" href="/any2score/amazing_grace.html">
+                <div>
+                  <strong>Amazing Grace</strong>
+                  <small data-i18n="demo1Sub">3/4 · G → A modulation · Ukulele &amp; V.S. turns</small>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+              <a class="demo-link" href="/any2score/minuet_in_g.html">
+                <div>
+                  <strong>Minuet in G Major (BWV Anh. 114)</strong>
+                  <small data-i18n="demo2Sub">3/4 · Classical repeats · Bass clef &amp; A–B loop</small>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+              <a class="demo-link" href="/any2score/jasmine_flower.html">
+                <div>
+                  <strong>茉莉花 (Jasmine Flower)</strong>
+                  <small data-i18n="demo3Sub">4/4 · CJK lyrics · Jianpu zero-LLM build</small>
+                </div>
+                <span class="demo-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Project-Scoped Benchmark Drawer -->
+        <div id="bench-drawer" class="bench-drawer">
+          <div class="bench-drawer-head">
+            <div>
+              <strong style="color:var(--fg);">any2score v2 · 10-Model × 20-Song Blind Benchmark</strong>
+              <span style="margin-left:8px;" data-i18n="benchMeta">208 runs · 5 genres · Strict rational beat &amp; MuseScore validation</span>
+            </div>
+            <a class="bench-link" href="https://github.com/cwlee-victor/any2score/blob/main/BENCHMARK.md" target="_blank" rel="noopener" data-i18n="fullBenchLink">Full Report ↗</a>
+          </div>
+          <div id="bench-bars" class="bench-bars"></div>
+        </div>
+      </article>
+
+      <!-- Multi-Domain Scalable Project Grid -->
+      <div id="project-grid" class="project-grid"></div>
+    </section>
+
+    <!-- Ultra-Minimalist Resume: Latest Role & Education ONLY -->
+    <section id="resume">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="resKicker">Resume</div>
+          <h2 class="sec-title" data-i18n="resTitle">Current Role &amp; Education</h2>
+        </div>
+      </div>
+
+      <div class="resume-grid">
+        <!-- Current Role -->
+        <div class="resume-card">
+          <div class="resume-label" data-i18n="labelWork">Current Role</div>
+          <div class="entry">
+            <div class="entry-head">
+              <span class="entry-org">Solomon Systech (2878.HK)</span>
+              <span class="entry-date">Dec 2026 – Present</span>
+            </div>
+            <div class="entry-role" data-i18n="roleTitle">AI Engineer · Design Engineering</div>
+            <div class="entry-note" data-i18n="roleLoc">Hong Kong Science Park</div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="resume-card">
+          <div class="resume-label" data-i18n="labelEdu">Education</div>
+          <div class="entry">
+            <div class="entry-head">
+              <span class="entry-org" data-i18n="hkuOrg">The University of Hong Kong (HKU)</span>
+              <span class="entry-date">2026 – Present</span>
+            </div>
+            <div class="entry-role" data-i18n="hkuDeg">MSc in Computer Science (Part-Time)</div>
+          </div>
+          <div class="entry">
+            <div class="entry-head">
+              <span class="entry-org" data-i18n="cityuOrg">City University of Hong Kong (CityU)</span>
+              <span class="entry-date">2020 – 2024</span>
+            </div>
+            <div class="entry-role" data-i18n="cityuDeg">BEng in Data and Systems Engineering</div>
+            <div class="entry-note" data-i18n="cityuNote">Upper Second Class Honours · Minors: Business Economics &amp; Computing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div>© 2026 Victor Lee (Chun Wing Lee) · Hong Kong</div>
+    <div class="footer-links">
+      <a href="https://github.com/cwlee-victor" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/chun-wing-lee-work" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/any2score/">any2score/</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // EXTENSIBLE PROJECT REGISTRY
+    // Add any future project (Web, CLI, AI/ML, Systems, Hardware, Quant, Media,
+    // Libraries, Research) here — domain tabs and search update automatically.
+    // Optional `links`: [{ label: { en: "Live Demo", zh: "線上示範" }, href: "/my-app/", primary: true }]
+    // =========================================================================
+    const DOMAIN_LABELS = {
+      all: { en: "All", zh: "全部" },
+      ai: { en: "AI & ML", zh: "AI 與機器學習" },
+      tools: { en: "Dev Tools & CLI", zh: "開發工具 / CLI" },
+      creative: { en: "Creative & Audio", zh: "音樂與互動創作" },
+      systems: { en: "Systems & Hardware", zh: "系統與硬件" },
+      web: { en: "Web Apps", zh: "網頁應用" },
+      data: { en: "Data & Quant", zh: "數據與量化" }
+    };
+
+    const SPOTLIGHT = {
+      id: "any2score",
+      title: "any2score",
+      domains: ["creative", "tools", "web", "ai"],
+      keywords: "any2score musicxml midi jianpu html5 svg web audio musescore mcp cli sheet music guitar ukulele transpose"
+    };
+
+    const PROJECTS = [
+      {
+        id: "rtl-verif-rlvr",
+        title: "rtl-verif-rlvr",
+        status: "wip",
+        kind: { en: "Systems · Hardware ML", zh: "系統 · 硬件 ML" },
+        domains: ["systems", "ai"],
+        desc: {
+          en: "Local 4B dual-task Verilog post-training (RTL bug-fix & mutation-scored testbench generation) verified inside an air-gapped Verilator + Icarus simulator sandbox.",
+          zh: "本地 4B 雙任務 Verilog 後訓練專案（RTL 修復與 Mutation 計分 Testbench 生成），於離線 Verilator + Icarus 模擬器沙盒驗證。"
+        },
+        tags: ["Verilog / EDA", "Verilator", "Local 4B", "GRPO"],
+        meta: { en: "120-task RTL benchmark · 28 hardware modules", zh: "120 題 RTL 評測集 · 28 類硬件模組" }
+      },
+      {
+        id: "canto-0243-rlvr",
+        title: "canto-0243-rlvr",
+        status: "wip",
+        kind: { en: "NLP · Creative AI", zh: "NLP · 創意語言" },
+        domains: ["ai", "creative"],
+        desc: {
+          en: "Cantonese 0243 / 02493 tone-matched lyric generation with a word-level Jyutping phonological verifier covering 20,992 characters and rhyme scoring.",
+          zh: "粵語 0243／02493 協音填詞系統，內建涵蓋 20,992 漢字的詞級粵拼聲調驗音器、押韻評分與防作弊守衛。"
+        },
+        tags: ["Cantonese NLP", "Jyutping", "Post-Training", "Python"],
+        meta: { en: "200-task Canto0243-Bench · Polyphone disambiguation", zh: "200 題協音基準 · 詞級多音字消歧" }
+      },
+      {
+        id: "hk-asr-postfix",
+        title: "hk-asr-postfix",
+        status: "wip",
+        kind: { en: "CLI Tool · Speech", zh: "CLI 工具 · 語音" },
+        domains: ["tools", "ai", "creative"],
+        desc: {
+          en: "Lightweight 2B Hong Kong Cantonese–English code-switching ASR post-corrector and dual-mode formatter (verbatim transcript / meeting minutes) preserving SRT timestamps.",
+          zh: "輕量 2B 港式粵英夾雜語音轉錄後處理與雙模整理工具（逐字稿／會議紀錄），保留 SRT 時間軸並抑制幻覺改寫。"
+        },
+        tags: ["Speech / ASR", "2B Local GGUF", "Whisper / SRT", "MLX"],
+        meta: { en: "200-task HK-ASR benchmark · ~1.4GB local runtime", zh: "200 題粵英基準 · 約 1.4GB 本機運行" }
+      }
+    ];
+
+    const BENCH_DATA = [
+      { name: "Gemini Neon", score: 95.9, group: "agy" },
+      { name: "Gemini Carbon", score: 95.8, group: "agy" },
+      { name: "Gemini Helium", score: 95.7, group: "agy" },
+      { name: "Claude Opus 5.5", score: 95.7, group: "agy" },
+      { name: "Claude Sonnet 5.5", score: 95.2, group: "agy" },
+      { name: "Gemini Hydrogen", score: 94.4, group: "agy" },
+      { name: "Kimi K3.1 Pro (Pi)", score: 87.2, group: "pi" },
+      { name: "DeepSeek v4.1 (Pi)", score: 87.0, group: "pi" },
+      { name: "MiniMax M4 (Pi)", score: 81.2, group: "pi" },
+      { name: "Grok 4.7 (Pi)", score: 74.7, group: "pi" }
+    ];
+
+    const I18N = {
+      en: {
+        navProjects: "Projects",
+        navResume: "Resume",
+        navContact: "Links",
+        eyebrow: "Hong Kong · AI Engineer · MSc CS @ HKU",
+        heroLead: "Engineer &amp; builder shipping projects across <strong>AI &amp; ML</strong>, <strong>developer tools</strong>, <strong>creative &amp; interactive web</strong>, and <strong>systems engineering</strong> — open-source repos, live demos, and technical experiments.",
+        ctaDemo: "Try any2score Live Demo →",
+        ctaProjects: "Browse Projects",
+        projKicker: "Project Hub",
+        projTitle: "Repositories & Experiments",
+        projSub: "A growing catalog spanning diverse stacks, domains, and formats — from web apps and CLIs to ML research and hardware tooling.",
+        searchPlaceholder: "Filter by keyword or stack...",
+        featBadge: "● Featured · Live Demo",
+        any2scoreKind: "Web App & CLI",
+        any2scoreDesc: "Convert MusicXML, MIDI, Jianpu, web chord charts, and local audio into single-file offline HTML5 sheet music & MuseScore 4 scores — with live transposition, Guitar/Ukulele diagrams, Bass/Treble clef, Web Audio playback, and smart A4 PDFs.",
+        openSongbook: "Open Interactive Songbook →",
+        toggleBenchOpen: "10-Model Benchmark ▾",
+        toggleBenchClose: "Hide Benchmark ▴",
+        fullBenchLink: "Full Report ↗",
+        demoHead: "Public-Domain Live Scores",
+        demo1Sub: "3/4 · G → A modulation · Ukulele & V.S. turns",
+        demo2Sub: "3/4 · Classical repeats · Bass clef & A–B loop",
+        demo3Sub: "4/4 · CJK lyrics · Jianpu zero-LLM build",
+        benchMeta: "208 runs · 5 genres · Strict rational beat & MuseScore validation",
+        statusWip: "In Progress · Private",
+        statusLive: "● Public",
+        slotTitle: "+ Future Repositories",
+        slotKind: "Multi-Domain · Open Hub",
+        slotDesc: "Built to expand cleanly across future projects — web apps, open-source libraries, CLI utilities, data/quant engines, systems tooling, and creative tech.",
+        slotTags: ["Web & UI", "Systems & Infra", "Data & Quant", "Libraries", "Creative Tech"],
+        slotMeta: "Drop a new entry into PROJECTS → instant card, filter & demo mount",
+        emptyText: "No projects match that filter yet.",
+        resKicker: "Resume",
+        resTitle: "Current Role & Education",
+        labelWork: "Current Role",
+        labelEdu: "Education",
+        roleTitle: "AI Engineer · Design Engineering",
+        roleLoc: "Hong Kong Science Park",
+        hkuOrg: "The University of Hong Kong (HKU)",
+        hkuDeg: "MSc in Computer Science (Part-Time)",
+        cityuOrg: "City University of Hong Kong (CityU)",
+        cityuDeg: "BEng in Data and Systems Engineering",
+        cityuNote: "Upper Second Class Honours · Minors: Business Economics & Computing",
+        langSwitch: "繁中"
+      },
+      zh: {
+        navProjects: "專案庫",
+        navResume: "履歷",
+        navContact: "連結",
+        eyebrow: "香港 · AI Engineer · HKU MSc CS",
+        heroLead: "香港工程師與開發者，作品橫跨 <strong>AI 與機器學習</strong>、<strong>開發工具</strong>、<strong>創意與互動網頁</strong>及<strong>系統工程</strong>——收錄開源專案、線上示範與各類技術實驗。",
+        ctaDemo: "體驗 any2score 互動示範 →",
+        ctaProjects: "瀏覽專案庫",
+        projKicker: "專案總覽",
+        projTitle: "開源專案與技術實驗",
+        projSub: "面向多元技術方向與專案形態設計——從互動網頁、CLI 工具、開源函式庫到機器學習與硬件系統皆可直接擴充收錄。",
+        searchPlaceholder: "搜尋專案名稱、領域或技術棧...",
+        featBadge: "● 精選主打 · 線上互動示範",
+        any2scoreKind: "網頁應用 & CLI",
+        any2scoreDesc: "將 MusicXML、MIDI、簡譜、網頁和弦譜與本機音頻，轉為單檔離線可用的 HTML5 互動樂譜與 MuseScore 4 譜檔——內建即時移調、吉他／烏克麗麗指法圖、高低音譜號、Web Audio 試聽與智慧 A4 翻譜 PDF。",
+        openSongbook: "開啟互動示範歌本 →",
+        toggleBenchOpen: "檢視 10 模型評測 ▾",
+        toggleBenchClose: "收起評測數據 ▴",
+        fullBenchLink: "完整評測報告 ↗",
+        demoHead: "無版權公開示範譜",
+        demo1Sub: "3/4 拍 · G → A 轉調 · 烏克麗麗與 V.S. 翻頁",
+        demo2Sub: "3/4 拍 · 古典反覆 · 低音譜號與 A–B 循環",
+        demo3Sub: "4/4 拍 · 中文歌詞 · 零 LLM 簡譜直編",
+        benchMeta: "208 場實測 · 5 大曲風 · 嚴格有理數節拍與 MuseScore 編譯驗證",
+        statusWip: "開發整理中 · Private",
+        statusLive: "● 已公開",
+        slotTitle: "+ 未來跨領域專案擴充位",
+        slotKind: "多元技術 · 彈性擴展",
+        slotDesc: "架構不綁定單一領域，日後新增網頁應用、開源函式庫、CLI 工具、量化／數據分析、系統基建或創意科技專案皆可直接掛載。",
+        slotTags: ["網頁與互動", "系統與基建", "數據與量化", "開源函式庫", "創意科技"],
+        slotMeta: "於 PROJECTS 陣列新增一筆即可自動生成卡片、分類篩選與示範入口",
+        emptyText: "暫無符合條件的專案。",
+        resKicker: "極簡履歷",
+        resTitle: "最新職業與學歷",
+        labelWork: "最新職業",
+        labelEdu: "學歷",
+        roleTitle: "AI Engineer · Design Engineering",
+        roleLoc: "香港科學園（Hong Kong Science Park）",
+        hkuOrg: "香港大學（HKU）",
+        hkuDeg: "計算機科學理學碩士 MSc in Computer Science（兼讀制）",
+        cityuOrg: "香港城市大學（CityU）",
+        cityuDeg: "數據及系統工程學工學士 BEng in Data and Systems Engineering",
+        cityuNote: "二級甲等榮譽（Upper Second Class Honours）· 副修商業經濟學與計算機學",
+        langSwitch: "EN"
+      }
+    };
+
+    let lang = "en";
+    let activeDomain = "all";
+    let searchQuery = "";
+    let benchOpen = false;
+
+    try {
+      const savedLang = localStorage.getItem("portfolio_lang");
+      if (savedLang === "en" || savedLang === "zh") lang = savedLang;
+      const savedTheme = localStorage.getItem("portfolio_theme");
+      if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (_) {}
+
+    function getActiveDomains() {
+      const counts = { all: 1 + PROJECTS.length };
+      const allItems = [SPOTLIGHT, ...PROJECTS];
+      allItems.forEach(item => {
+        (item.domains || []).forEach(d => {
+          counts[d] = (counts[d] || 0) + 1;
+        });
+      });
+      const ordered = ["all", ...Object.keys(DOMAIN_LABELS).filter(k => k !== "all" && counts[k] > 0)];
+      Object.keys(counts).forEach(k => {
+        if (!ordered.includes(k)) ordered.push(k);
+      });
+      return ordered.map(key => ({ key, count: counts[key] || 0 }));
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById("filter-bar");
+      const domains = getActiveDomains();
+      bar.innerHTML = domains.map(({ key, count }) => {
+        const label = (DOMAIN_LABELS[key] && DOMAIN_LABELS[key][lang]) || key;
+        const activeCls = key === activeDomain ? " active" : "";
+        return `<button class="filter-btn${activeCls}" data-domain="${key}" type="button">${label}<span class="filter-count">${count}</span></button>`;
+      }).join("");
+      bar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDomain = btn.getAttribute("data-domain");
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function matchesQuery(text) {
+      if (!searchQuery) return true;
+      return text.toLowerCase().includes(searchQuery.toLowerCase());
+    }
+
+    function renderProjects() {
+      const d = I18N[lang];
+      const spotEl = document.getElementById("spotlight-card");
+      const spotMatchDomain = activeDomain === "all" || SPOTLIGHT.domains.includes(activeDomain);
+      const spotMatchSearch = matchesQuery(`${SPOTLIGHT.title} ${SPOTLIGHT.keywords} ${d.any2scoreDesc} ${d.any2scoreKind}`);
+      const showSpot = spotMatchDomain && spotMatchSearch;
+      spotEl.style.display = showSpot ? "block" : "none";
+
+      const grid = document.getElementById("project-grid");
+      grid.innerHTML = "";
+
+      const filtered = PROJECTS.filter(p => {
+        const domOk = activeDomain === "all" || p.domains.includes(activeDomain);
+        const hay = `${p.title} ${p.kind.en} ${p.kind.zh} ${p.desc.en} ${p.desc.zh} ${p.tags.join(" ")} ${p.meta.en} ${p.meta.zh}`;
+        return domOk && matchesQuery(hay);
+      });
+
+      filtered.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const badgeCls = p.status === "live" ? "badge-live" : "badge-dev";
+        const badgeTxt = p.status === "live" ? d.statusLive : d.statusWip;
+        const tagsHtml = p.tags.map(t => `<span class="badge badge-tag">${t}</span>`).join("");
+        const linksHtml = (p.links && p.links.length)
+          ? `<div class="card-actions">${p.links.map(l => {
+              const ext = /^https?:\/\//.test(l.href) ? ' target="_blank" rel="noopener"' : "";
+              const cls = l.primary ? "btn btn-primary btn-sm" : "btn btn-sm";
+              const txt = typeof l.label === "string" ? l.label : (l.label[lang] || l.label.en);
+              return `<a href="${l.href}" class="${cls}"${ext}>${txt}</a>`;
+            }).join("")}</div>`
+          : "";
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="card-type">${p.kind[lang]}</span>
+            <span class="badge ${badgeCls}">${badgeTxt}</span>
+          </div>
+          <h3 class="card-title">${p.title}</h3>
+          <p class="card-desc">${p.desc[lang]}</p>
+          <div class="tags" style="margin-bottom:4px;">${tagsHtml}</div>
+          ${linksHtml}
+          <div class="card-meta"><span>${p.meta[lang]}</span></div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (activeDomain === "all" && !searchQuery) {
+        const slot = document.createElement("article");
+        slot.className = "card card-placeholder";
+        slot.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="card-top">
+              <span class="card-type">${d.slotKind}</span>
+            </div>
+            <h3 class="card-title" style="color:var(--muted);">${d.slotTitle}</h3>
+            <p class="card-desc">${d.slotDesc}</p>
+            <div class="tags" style="margin-bottom:4px;">${d.slotTags.map(t => `<span class="badge badge-tag">${t}</span>`).join("")}</div>
+          </div>
+          <div class="card-meta"><span>${d.slotMeta}</span></div>
+        `;
+        grid.appendChild(slot);
+      } else if (!showSpot && filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = d.emptyText;
+        grid.appendChild(empty);
+      }
+    }
+
+    function renderBench() {
+      const wrap = document.getElementById("bench-bars");
+      wrap.innerHTML = BENCH_DATA.map(b => {
+        const pct = Math.max(8, Math.min(100, ((b.score - 60) / 40) * 100));
+        return `
+          <div class="b-row">
+            <span class="b-name" title="${b.name}">${b.name}</span>
+            <div class="b-track"><div class="b-fill ${b.group === "pi" ? "pi" : ""}" style="width:${pct.toFixed(1)}%"></div></div>
+            <span class="b-val">${b.score.toFixed(1)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function syncBenchBtn() {
+      const d = I18N[lang];
+      document.getElementById("btn-toggle-bench").textContent = benchOpen ? d.toggleBenchClose : d.toggleBenchOpen;
+      document.getElementById("bench-drawer").classList.toggle("open", benchOpen);
+    }
+
+    function applyLang() {
+      const dict = I18N[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.getAttribute("data-i18n-html");
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      document.getElementById("project-search").placeholder = dict.searchPlaceholder;
+      document.getElementById("btn-lang").textContent = dict.langSwitch;
+      syncBenchBtn();
+      renderFilters();
+      renderProjects();
+    }
+
+    function syncThemeBtn() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("btn-theme").textContent = isDark ? "☀" : "☾";
+    }
+
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      lang = lang === "en" ? "zh" : "en";
+      try { localStorage.setItem("portfolio_lang", lang); } catch (_) {}
+      applyLang();
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else document.documentElement.removeAttribute("data-theme");
+      try { localStorage.setItem("portfolio_theme", next); } catch (_) {}
+      syncThemeBtn();
+    });
+
+    document.getElementById("btn-toggle-bench").addEventListener("click", () => {
+      benchOpen = !benchOpen;
+      syncBenchBtn();
+    });
+
+    document.getElementById("project-search").addEventListener("input", (e) => {
+      searchQuery = (e.target.value || "").trim();
+      renderProjects();
+    });
+
+    syncThemeBtn();
+    renderBench();
+    applyLang();
+  })();
+  </script>
+</body>
+</html>
