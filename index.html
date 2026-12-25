@@ -150,10 +150,19 @@
     }
 
     /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(310px, 0.88fr);
+      gap: 32px;
+      align-items: start;
+    }
     .hero {
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+    .hero-widget {
+      width: 100%;
     }
     .eyebrow {
       display: inline-flex;
@@ -687,7 +696,8 @@
     .footer-links a:hover { color: var(--fg); }
 
     @media (max-width: 820px) {
-      .spotlight-grid, .resume-grid { grid-template-columns: 1fr; }
+      .hero-grid, .spotlight-grid, .resume-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 26px; }
       .nav-links { display: none; }
       .search-input { width: 100%; }
       main { padding-top: 34px; gap: 48px; }
@@ -695,10 +705,10 @@
 
     @media print {
       body { background: #ffffff !important; color: #000000 !important; }
-      .nav-wrap, .hero-cta, .catalog-controls, .demo-panel, .card-placeholder, .no-print { display: none !important; }
+      .nav-wrap, .hero-cta, .hero-widget, .catalog-controls, .demo-panel, .card-placeholder, .no-print { display: none !important; }
       main { padding: 0; gap: 22px; max-width: none; }
       .card, .resume-card, .spotlight { box-shadow: none !important; break-inside: avoid; }
-      .spotlight-grid { grid-template-columns: 1fr; }
+      .hero-grid, .spotlight-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -722,24 +732,27 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="eyebrow">
-        <span class="eyebrow-live"></span>
-        <span data-i18n="eyebrow">Hong Kong · AI Engineer · MSc CS @ HKU</span>
+    <!-- Hero + Interactive AI Playground -->
+    <section class="hero-grid">
+      <div class="hero">
+        <div class="eyebrow">
+          <span class="eyebrow-live"></span>
+          <span data-i18n="eyebrow">Hong Kong · AI Engineer · MSc CS @ HKU</span>
+        </div>
+        <h1>
+          Victor Lee<span class="hero-cn">Chun Wing Lee</span>
+        </h1>
+        <p class="hero-lead" data-i18n-html="heroLead">
+          Engineer &amp; builder shipping projects across <strong>AI &amp; ML</strong>, <strong>developer tools</strong>, <strong>creative &amp; interactive web</strong>, and <strong>systems engineering</strong> — open-source repos, live demos, and technical experiments.
+        </p>
+        <div class="hero-cta">
+          <a href="/any2score/" class="btn btn-primary" data-i18n="ctaDemo">Try any2score Live Demo →</a>
+          <a href="#projects" class="btn" data-i18n="ctaProjects">Browse Projects</a>
+          <a href="https://github.com/cwlee-victor" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/chun-wing-lee-work" target="_blank" rel="noopener" class="btn">LinkedIn ↗</a>
+        </div>
       </div>
-      <h1>
-        Victor Lee<span class="hero-cn">Chun Wing Lee</span>
-      </h1>
-      <p class="hero-lead" data-i18n-html="heroLead">
-        Engineer &amp; builder shipping projects across <strong>AI &amp; ML</strong>, <strong>developer tools</strong>, <strong>creative &amp; interactive web</strong>, and <strong>systems engineering</strong> — open-source repos, live demos, and technical experiments.
-      </p>
-      <div class="hero-cta">
-        <a href="/any2score/" class="btn btn-primary" data-i18n="ctaDemo">Try any2score Live Demo →</a>
-        <a href="#projects" class="btn" data-i18n="ctaProjects">Browse Projects</a>
-        <a href="https://github.com/cwlee-victor" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/chun-wing-lee-work" target="_blank" rel="noopener" class="btn">LinkedIn ↗</a>
-      </div>
+      <div id="ai-playground-root" class="hero-widget no-print"></div>
     </section>
 
     <!-- Multi-Domain Project Hub -->
@@ -888,6 +901,7 @@
     </div>
   </footer>
 
+  <script src="./ai-widget.js"></script>
   <script>
   (function () {
     "use strict";
@@ -1075,6 +1089,13 @@
       if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
     } catch (_) {}
 
+    const aiWidget = window.mountPortfolioAIWidget
+      ? window.mountPortfolioAIWidget(document.getElementById("ai-playground-root"), {
+          defaultGame: "ttt",
+          lang
+        })
+      : null;
+
     function getActiveDomains() {
       const counts = { all: 1 + PROJECTS.length };
       const allItems = [SPOTLIGHT, ...PROJECTS];
@@ -1216,6 +1237,7 @@
       syncBenchBtn();
       renderFilters();
       renderProjects();
+      if (aiWidget) aiWidget.setLang(lang);
     }
 
     function syncThemeBtn() {
