@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abstract Meme Arcade v2 — Victor Lee</title>
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f5;
+      --fg: #0f172a;
+      --fg-secondary: #334155;
+      --muted: #64748b;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.09);
+      --accent-border: rgba(29, 78, 216, 0.28);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+      --cyan: #0891b2;
+      --cyan-soft: rgba(8, 145, 178, 0.12);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --fg: #f8fafc;
+      --fg-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.34);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    button {
+      touch-action: manipulation;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 2px); }
+      40% { transform: translate(4px, -3px); }
+      60% { transform: translate(-3px, -2px); }
+      80% { transform: translate(3px, 2px); }
+    }
+    .shake { animation: shake 220ms ease; }
+
+    /* Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 5px; }
+    .pill-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pill-btn.on {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 14px 54px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-head { display: flex; flex-direction: column; gap: 3px; }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .hero-head h1 { margin: 0; font-size: clamp(22px, 5vw, 30px); font-weight: 800; letter-spacing: -0.03em; }
+    .hero-head p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Tabs */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .game-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 5px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 140ms ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .game-tab.active { background: var(--fg); color: var(--bg); }
+
+    /* Shared Card & Buttons */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #6366f1);
+    }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pill-group { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 100ms ease, background 140ms ease, border-color 140ms ease;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn-primary { color: #0b0f17; }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; }
+
+    /* ============================================================
+       GAME 1: FAKE OS DESKTOP BOSS ARENA
+       ============================================================ */
+    .os-window {
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .os-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      gap: 8px;
+    }
+    .os-titlebar.chrome-win { flex-direction: row-reverse; }
+    .os-titlebar.chrome-win .os-lights { gap: 4px; }
+    .os-titlebar.chrome-win .os-light,
+    .os-titlebar.chrome-linux .os-light,
+    .os-titlebar.chrome-mobile .os-light {
+      width: 22px;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--fg-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .os-titlebar.chrome-win .os-light.r:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .os-titlebar.chrome-linux { background: #0f172a; color: #4ade80; border-bottom-color: #1e293b; }
+    .os-titlebar.chrome-linux .os-light { background: #1e293b; color: #94a3b8; border-color: #334155; }
+    .os-titlebar.chrome-mobile { justify-content: space-between; }
+    .os-lights { display: inline-flex; gap: 6px; align-items: center; }
+    .os-light {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-size: 0;
+      transition: transform 120ms ease;
+    }
+    .os-light:hover { transform: scale(1.18); }
+    .os-light.r { background: #ef4444; }
+    .os-light.y { background: #f59e0b; }
+    .os-light.g { background: #22c55e; }
+    .os-hp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px dashed var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--surface);
+    }
+    .hp-pips { display: inline-flex; gap: 4px; }
+    .hp-pip {
+      width: 22px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--danger);
+      transition: all 180ms ease;
+    }
+    .hp-pip.lost { background: var(--surface-subtle); opacity: 0.45; }
+
+    .boss-arena {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+      background-image: radial-gradient(color-mix(in srgb, var(--border-strong) 55%, transparent) 1px, transparent 1px);
+      background-size: 18px 18px;
+      background-color: var(--bg);
+      transition: background-color 220ms ease;
+    }
+    .boss-arena.frozen {
+      background-color: color-mix(in srgb, var(--cyan) 12%, var(--bg));
+    }
+    .boss-prompt-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 28px);
+      max-width: 370px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      z-index: 2;
+      pointer-events: auto;
+      transition: top 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1), padding 220ms ease;
+    }
+    .boss-prompt-card.awakened {
+      top: 14px;
+      transform: translateX(-50%);
+      padding: 11px 14px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(6px);
+    }
+    .boss-prompt-q { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; line-height: 1.4; }
+    .boss-yes-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .boss-prompt-card.awakened .boss-yes-row { justify-content: flex-start; }
+    .boss-actor {
+      position: absolute;
+      z-index: 6;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--danger);
+      background: var(--surface);
+      color: var(--danger);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+      will-change: left, top, transform;
+    }
+    .boss-actor.shielded {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px var(--cyan-soft), var(--shadow-md);
+    }
+    .boss-actor.frozen {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+    .boss-actor.decoy {
+      border-style: dashed;
+      opacity: 0.9;
+    }
+    .boss-blocker {
+      position: absolute;
+      inset: 58px 18px 18px;
+      z-index: 9;
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+      border: 2px solid var(--amber);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .boss-spark {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      pointer-events: none;
+      z-index: 12;
+      animation: floatUp 620ms ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0) scale(0.9); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(1.1); opacity: 0; }
+    }
+    .boss-result {
+      position: absolute;
+      inset: 14px;
+      z-index: 15;
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+      backdrop-filter: blur(6px);
+      border: 1.5px dashed var(--ok);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-align: center;
+    }
+    .boss-result h3 { margin: 0; font-size: 18px; color: var(--ok); }
+    .boss-result p { margin: 0; font-size: 13px; color: var(--fg-secondary); max-width: 340px; }
+    .rank-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .skill-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .skill-btn {
+      position: relative;
+      overflow: hidden;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: border-color 140ms ease, transform 90ms ease;
+    }
+    .skill-btn:active:not(:disabled) { transform: scale(0.96); }
+    .skill-btn:not(:disabled) { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+    .skill-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .skill-cd { font-size: 9.5px; color: var(--muted); }
+    .taunt-bar {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      text-align: center;
+    }
+
+    /* ============================================================
+       GAME 2: CYBER ALTAR WOODEN FISH
+       ============================================================ */
+    .altar-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .realm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+    .realm-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .realm-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .realm-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      transition: width 180ms ease;
+    }
+    .fish-altar {
+      position: relative;
+      height: 278px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 55%, var(--accent-soft), var(--bg) 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background 320ms ease, border-color 220ms ease;
+    }
+    .fish-altar.realm-1 { background: radial-gradient(circle at 50% 55%, var(--cyan-soft), var(--bg) 72%); }
+    .fish-altar.realm-2 { background: radial-gradient(circle at 50% 55%, var(--amber-soft), var(--bg) 72%); }
+    .fish-altar.realm-3 { background: radial-gradient(circle at 50% 55%, var(--purple-soft), var(--bg) 72%); }
+    .fish-altar.realm-4 { background: radial-gradient(circle at 50% 55%, var(--ok-soft), var(--bg) 72%); }
+    .fish-altar.tribulation {
+      border-color: var(--danger);
+      background: radial-gradient(circle at 50% 50%, var(--danger-soft), #14080e 80%);
+    }
+    .fish-orbit-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .fish-bot-dot {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .fish-crit-ring {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 999px;
+      border: 3px solid #f59e0b;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(1.65);
+    }
+    .fish-crit-target {
+      position: absolute;
+      width: 162px;
+      height: 162px;
+      border-radius: 999px;
+      border: 1.5px dashed color-mix(in srgb, var(--amber) 45%, transparent);
+      pointer-events: none;
+    }
+    .fish-ripple {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes fishRipple {
+      0% { transform: scale(0.84); opacity: 0.65; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .fish-ripple.go { animation: fishRipple 360ms ease-out; }
+    .fish-btn {
+      position: relative;
+      z-index: 3;
+      width: 168px;
+      height: 136px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 80ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fish-btn.knocked { transform: scale(0.9, 0.85); }
+    .fish-mallet {
+      position: absolute;
+      right: calc(50% - 108px);
+      top: 46px;
+      width: 58px;
+      height: 58px;
+      z-index: 4;
+      pointer-events: none;
+      transform-origin: 85% 85%;
+      transform: rotate(24deg);
+      transition: transform 70ms ease-out;
+    }
+    .fish-mallet.hit { transform: rotate(-18deg); }
+    .fish-float {
+      position: absolute;
+      top: 42%;
+      z-index: 6;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      pointer-events: none;
+      white-space: nowrap;
+      animation: floatUp 820ms ease-out forwards;
+    }
+    .fish-float.crit { color: #f59e0b; font-size: 16px; }
+    .fish-float.bad { color: var(--danger); font-size: 14px; }
+    .fish-trib-bar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 10px;
+      z-index: 8;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      border: 1.5px solid var(--danger);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .fish-trib-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--danger);
+    }
+    .fish-event {
+      min-height: 28px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      padding: 5px 10px;
+      text-align: center;
+    }
+    .fish-event.good { background: var(--ok-soft); color: var(--ok); }
+    .fish-event.bad { background: var(--danger-soft); color: var(--danger); }
+    .fish-shop {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .fish-upg {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+      opacity: 0.52;
+      transition: all 140ms ease;
+    }
+    .fish-upg.can-buy {
+      opacity: 1;
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .fish-upg-name { font-size: 12px; font-weight: 800; }
+    .fish-upg-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+
+    /* ============================================================
+       GAME 3: GPU TRAINING DASHBOARD (DON'T HIT NaN)
+       ============================================================ */
+    .nan-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 8px;
+    }
+    .kpi-l {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .kpi-v {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .nan-stage {
+      position: relative;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .nan-stage.hot {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px var(--danger-soft);
+    }
+    .nan-stage.cold {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-soft);
+    }
+    .nan-stage.sweet {
+      border-color: var(--ok);
+    }
+    .nan-canvas { width: 100%; height: 186px; display: block; cursor: pointer; touch-action: none; }
+    .nan-popup {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--danger);
+      border-radius: 11px;
+      padding: 9px 11px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 6;
+    }
+    .nan-popup.bonus { border-color: var(--ok); }
+    .nan-popup.choice { border-color: var(--purple); }
+    .nan-pop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nan-pop-msg { font-size: 12.5px; font-weight: 800; color: var(--fg); }
+    .nan-pop-btns { display: inline-flex; gap: 6px; }
+    .nan-pop-btn {
+      border: 0;
+      border-radius: 8px;
+      background: var(--danger);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nan-pop-btn.good { background: var(--ok); }
+    .nan-pop-btn.alt { background: var(--surface-subtle); color: var(--fg); border: 1px solid var(--border); }
+    .nan-fuse-track { height: 4px; border-radius: 999px; background: var(--surface-subtle); overflow: hidden; }
+    .nan-fuse-fill { height: 100%; width: 100%; background: var(--danger); }
+    .nan-overlay {
+      position: absolute;
+      inset: 0;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      z-index: 8;
+    }
+    .nan-overlay h3 { margin: 0; font-size: 18px; }
+    .nan-overlay p { margin: 0; font-size: 12.5px; color: var(--fg-secondary); max-width: 340px; }
+    .nan-controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .nan-boost {
+      width: 100%;
+      height: 54px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      transition: transform 80ms ease, background 100ms ease;
+    }
+    .nan-boost.holding {
+      background: var(--accent);
+      color: #ffffff;
+      transform: scale(0.985);
+    }
+    [data-theme="dark"] .nan-boost.holding { color: #0b0f17; }
+    .hint { margin: 0; font-size: 11.5px; color: var(--muted); }
+
+    /* Ending Codex Drawer & Floating Toast */
+    .codex-wrap {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .codex-toggle {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .codex-arrow { color: var(--accent); font-size: 11px; }
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 7px;
+    }
+    .codex-item {
+      border: 1px dashed var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0.72;
+    }
+    .codex-item.unlocked {
+      border-style: solid;
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      opacity: 1;
+    }
+    .codex-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .codex-emoji { font-size: 14px; }
+    .codex-name { font-size: 12px; font-weight: 800; color: var(--fg); line-height: 1.25; }
+    .codex-desc { font-size: 10.5px; color: var(--fg-secondary); line-height: 1.38; }
+
+    .ending-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      z-index: 90;
+      background: var(--fg);
+      color: var(--bg);
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 28px);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      pointer-events: none;
+    }
+    .ending-toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .et-emoji { font-size: 22px; line-height: 1; }
+    .et-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 800; opacity: 0.78; letter-spacing: 0.04em; }
+    .et-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; }
+
+    .fish-end-modal {
+      position: absolute;
+      inset: 12px;
+      z-index: 12;
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid var(--purple);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+    }
+    .fish-end-modal h3 { margin: 0; font-size: 16px; color: var(--purple); }
+    .fish-end-modal p { margin: 0; font-size: 12px; color: var(--fg-secondary); max-width: 300px; }
+    .fish-end-btns { display: inline-flex; gap: 8px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span id="ui-brand">抽象玩梗遊樂場</span>
+      </div>
+      <div class="nav-actions">
+        <a id="ui-back" class="pill-btn" href="/">← 主頁</a>
+        <button id="btn-sound" class="pill-btn on" type="button" title="Sound">🔊</button>
+        <button id="btn-lang" class="pill-btn" type="button">EN</button>
+        <button id="btn-theme" class="pill-btn" type="button">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero-head">
+      <div class="kicker" id="ui-kicker">MINI-GAMES</div>
+      <h1 id="ui-title">抽象小遊戲合集</h1>
+      <p id="ui-sub">每局隨機場景，自己試下會發生咩事。</p>
+    </div>
+
+    <div class="game-tabs" role="tablist">
+      <button type="button" class="game-tab active" data-game-tab="boss">① 捉捕拒絕掣</button>
+      <button type="button" class="game-tab" data-game-tab="fish">② 賽博木魚</button>
+      <button type="button" class="game-tab" data-game-tab="nan">③ 煉丹防炸 NaN</button>
+    </div>
+
+    <!-- ============================================================
+         GAME 1: INNOCENT DIALOG -> SURPRISE BOSS FIGHT
+         ============================================================ -->
+    <section id="panel-boss" class="card" data-game-panel="boss">
+      <div class="row-between">
+        <span id="boss-scenario-tag" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);">Dialog</span>
+        <button id="boss-restart-top" type="button" class="chip">重開 ↻</button>
+      </div>
+
+      <div id="boss-window" class="os-window">
+        <div id="boss-titlebar" class="os-titlebar">
+          <span class="os-lights">
+            <button id="os-btn-r" type="button" class="os-light r" title="Close">×</button>
+            <button id="os-btn-y" type="button" class="os-light y" title="Minimize">─</button>
+            <button id="os-btn-g" type="button" class="os-light g" title="Fullscreen">□</button>
+          </span>
+          <span id="boss-win-title">HR_Offer_Approval.app</span>
+          <span id="boss-timer"></span>
+        </div>
+
+        <div id="boss-hp-row" class="os-hp-row hidden">
+          <span id="boss-phase-label">HP 5/5</span>
+          <div id="boss-hp-pips" class="hp-pips"></div>
+        </div>
+
+        <div id="boss-arena" class="boss-arena">
+          <div id="boss-prompt" class="boss-prompt-card">
+            <p id="boss-q" class="boss-prompt-q"></p>
+            <div id="boss-init-actions" class="boss-yes-row">
+              <button id="boss-yes" type="button" class="btn btn-primary btn-sm"></button>
+              <button id="boss-target" type="button" class="btn btn-sm"></button>
+            </div>
+          </div>
+
+          <div id="boss-blocker" class="boss-blocker hidden">
+            <strong id="boss-blk-title" style="font-size:15px;"></strong>
+            <small id="boss-blk-sub" style="color:var(--muted);"></small>
+            <button id="boss-blk-btn" type="button" class="btn btn-primary btn-sm"></button>
+          </div>
+
+          <div id="boss-result" class="boss-result hidden">
+            <h3 id="boss-res-title"></h3>
+            <p id="boss-res-body"></p>
+            <span id="boss-res-rank" class="rank-pill"></span>
+            <button id="boss-replay" type="button" class="btn btn-primary btn-sm">再玩一次 ↻</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="boss-skill-bar" class="skill-bar hidden">
+        <button id="sk-freeze" type="button" class="skill-btn">
+          <span>❄️ Freeze</span>
+          <span class="skill-cd" id="cd-freeze">READY</span>
+        </button>
+        <button id="sk-magnet" type="button" class="skill-btn">
+          <span>🧲 Magnet</span>
+          <span class="skill-cd" id="cd-magnet">READY</span>
+        </button>
+        <button id="sk-kill9" type="button" class="skill-btn">
+          <span>⚡ kill -9</span>
+          <span class="skill-cd" id="cd-kill9">READY</span>
+        </button>
+      </div>
+
+      <div id="boss-taunt" class="taunt-bar hidden"></div>
+      <div id="boss-codex"></div>
+    </section>
+
+    <!-- ============================================================
+         GAME 2: CYBER ALTAR WOODEN FISH
+         ============================================================ -->
+    <section id="panel-fish" class="card hidden" data-game-panel="fish">
+      <div class="row-between">
+        <span id="fish-skin-tag" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);"></span>
+        <button id="fish-reset" type="button" class="chip">轉世</button>
+      </div>
+
+      <div class="altar-hud">
+        <div>
+          <span id="fish-score" style="font-family:var(--font-mono);font-size:32px;font-weight:800;line-height:1;">0</span>
+          <span id="fish-unit" style="font-size:12px;font-weight:700;color:var(--muted);margin-left:5px;">功德</span>
+        </div>
+        <span id="fish-realm" class="realm-badge">煉氣 · 調參凡人</span>
+      </div>
+
+      <div class="realm-progress-wrap">
+        <div class="row-between" style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);">
+          <span id="fish-rate">自動 +0/s · Combo 0</span>
+          <span id="fish-next-realm">下個境界：60</span>
+        </div>
+        <div class="realm-bar"><div id="fish-realm-fill" class="realm-fill"></div></div>
+      </div>
+
+      <div id="fish-altar" class="fish-altar">
+        <div id="fish-orbits" class="fish-orbit-layer"></div>
+        <div class="fish-crit-target"></div>
+        <div id="fish-crit-ring" class="fish-crit-ring"></div>
+        <div id="fish-ripple" class="fish-ripple"></div>
+
+        <div id="fish-trib" class="fish-trib-bar hidden">
+          <div class="fish-trib-top">
+            <span id="fish-trib-msg">⚡ CUDA OOM 天劫！狂敲護顯存！</span>
+            <span id="fish-trib-cnt">0 / 12</span>
+          </div>
+          <div class="nan-fuse-track"><div id="fish-trib-fuse" class="nan-fuse-fill"></div></div>
+        </div>
+
+        <button id="fish-btn" class="fish-btn" type="button" aria-label="Knock wooden fish">
+          <svg viewBox="0 0 180 140" width="168" height="136" fill="none">
+            <path d="M26 78 C26 36, 62 18, 98 20 C138 22, 160 44, 160 76 C160 106, 134 122, 92 122 C54 122, 26 106, 26 78 Z" fill="var(--surface)" stroke="var(--fg)" stroke-width="5"/>
+            <path d="M98 78 L158 74" stroke="var(--fg)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="96" cy="78" r="7.5" fill="var(--accent)"/>
+            <path d="M54 50 C68 42, 86 42, 102 48" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="58" cy="70" r="4.5" fill="var(--fg)"/>
+          </svg>
+        </button>
+
+        <svg id="fish-mallet" class="fish-mallet" viewBox="0 0 64 64" fill="none">
+          <line x1="16" y1="16" x2="54" y2="54" stroke="var(--fg)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="10" fill="var(--accent)" stroke="var(--fg)" stroke-width="3.5"/>
+        </svg>
+
+        <div id="fish-end-modal" class="fish-end-modal hidden">
+          <div id="fish-end-emoji" style="font-size:28px;line-height:1;"></div>
+          <h3 id="fish-end-title"></h3>
+          <p id="fish-end-desc"></p>
+          <div class="fish-end-btns">
+            <button id="fish-end-keep" type="button" class="btn btn-primary btn-sm">繼續修仙</button>
+            <button id="fish-end-reborn" type="button" class="btn btn-sm">轉世重開 ↻</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="fish-event" class="fish-event"></div>
+      <div id="fish-shop" class="fish-shop"></div>
+      <p id="fish-hint" class="hint"></p>
+      <div id="fish-codex"></div>
+    </section>
+
+    <!-- ============================================================
+         GAME 3: GPU DASHBOARD — DON'T HIT NaN!
+         ============================================================ -->
+    <section id="panel-nan" class="card hidden" data-game-panel="nan">
+      <div class="row-between">
+        <span id="nan-job-tag" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);"></span>
+      </div>
+      <div class="nan-kpis">
+        <div class="kpi">
+          <div class="kpi-l">Epoch</div>
+          <div id="nan-epoch" class="kpi-v">0/100</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-l">Stage</div>
+          <div id="nan-stage-name" class="kpi-v">Warmup</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-l">Val Loss</div>
+          <div id="nan-loss" class="kpi-v">3.20</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-l">Best</div>
+          <div id="nan-best" class="kpi-v">Ep 0</div>
+        </div>
+      </div>
+
+      <div id="nan-stage" class="nan-stage">
+        <canvas id="nan-canvas" class="nan-canvas"></canvas>
+
+        <div id="nan-popup" class="nan-popup hidden">
+          <div class="nan-pop-row">
+            <span id="nan-pop-msg" class="nan-pop-msg"></span>
+            <div class="nan-pop-btns">
+              <button id="nan-pop-btn1" type="button" class="nan-pop-btn"></button>
+              <button id="nan-pop-btn2" type="button" class="nan-pop-btn alt hidden"></button>
+            </div>
+          </div>
+          <div class="nan-fuse-track"><div id="nan-pop-fuse" class="nan-fuse-fill"></div></div>
+        </div>
+
+        <div id="nan-overlay" class="nan-overlay">
+          <h3 id="nan-ov-title">極限煉丹爐 v2</h3>
+          <p id="nan-ov-desc"></p>
+          <button id="nan-start-btn" type="button" class="btn btn-primary">開爐訓練 →</button>
+        </div>
+      </div>
+
+      <div class="nan-controls-row">
+        <button id="nan-clip-btn" type="button" class="skill-btn">
+          <span>🧊 Grad Clip</span>
+          <span class="skill-cd" id="cd-clip">READY</span>
+        </button>
+        <button id="nan-ckpt-btn" type="button" class="skill-btn">
+          <span>💾 Save Ckpt</span>
+          <span class="skill-cd" id="cd-ckpt">1 LEFT</span>
+        </button>
+      </div>
+
+      <button id="nan-boost" type="button" class="nan-boost">⚡ 按住催大 Learning Rate</button>
+      <p id="nan-hint" class="hint"></p>
+      <div id="nan-codex"></div>
+    </section>
+  </main>
+
+  <script src="./os-detect.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./endings.js"></script>
+  <script src="./game-boss.js"></script>
+  <script src="./game-fish.js"></script>
+  <script src="./game-nan.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      let lang = "zh";
+      let active = "boss";
+
+      try {
+        const sLang = localStorage.getItem("meme_lang");
+        if (sLang === "en" || sLang === "zh") lang = sLang;
+        const sTheme = localStorage.getItem("meme_theme");
+        if (sTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (_) {}
+
+      const COPY = {
+        zh: {
+          brand: "抽象小遊戲",
+          kicker: "MINI-GAMES",
+          title: "抽象小遊戲合集",
+          sub: "每局隨機場景，自己試下會發生咩事。",
+          back: "← 主頁",
+          langBtn: "EN",
+          tBoss: "① 拒絕掣",
+          tFish: "② 賽博木魚",
+          tNan: "③ 煉丹防炸 NaN"
+        },
+        en: {
+          brand: "Mini-Games",
+          kicker: "MINI-GAMES",
+          title: "Abstract Mini-Games",
+          sub: "Randomized scenarios every run. See what happens.",
+          back: "← Home",
+          langBtn: "繁中",
+          tBoss: "① Reject Button",
+          tFish: "② Cyber Fish",
+          tNan: "③ Don't Hit NaN"
+        }
+      };
+
+      const ctx = {
+        getLang: () => lang,
+        isActive: (name) => active === name
+      };
+
+      const gBoss = window.initBossGame(ctx);
+      const gFish = window.initFishGame(ctx);
+      const gNan = window.initNanGame(ctx);
+
+      function applyShellLang() {
+        const d = COPY[lang];
+        document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+        document.getElementById("ui-brand").textContent = d.brand;
+        document.getElementById("ui-kicker").textContent = d.kicker;
+        document.getElementById("ui-title").textContent = d.title;
+        document.getElementById("ui-sub").textContent = d.sub;
+        document.getElementById("ui-back").textContent = d.back;
+        document.getElementById("btn-lang").textContent = d.langBtn;
+        document.querySelector('[data-game-tab="boss"]').textContent = d.tBoss;
+        document.querySelector('[data-game-tab="fish"]').textContent = d.tFish;
+        document.querySelector('[data-game-tab="nan"]').textContent = d.tNan;
+        gBoss.onLangChange();
+        gFish.onLangChange();
+        gNan.onLangChange();
+      }
+
+      function switchTab(next) {
+        active = next;
+        document.querySelectorAll("[data-game-tab]").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-game-tab") === active);
+        });
+        document.querySelectorAll("[data-game-panel]").forEach(p => {
+          p.classList.toggle("hidden", p.getAttribute("data-game-panel") !== active);
+        });
+        gBoss.setActive(active === "boss");
+        gFish.setActive(active === "fish");
+        gNan.setActive(active === "nan");
+      }
+
+      document.querySelectorAll("[data-game-tab]").forEach(b => {
+        b.addEventListener("click", () => switchTab(b.getAttribute("data-game-tab")));
+      });
+
+      document.getElementById("btn-lang").addEventListener("click", () => {
+        lang = lang === "zh" ? "en" : "zh";
+        try { localStorage.setItem("meme_lang", lang); } catch (_) {}
+        applyShellLang();
+      });
+
+      function syncTheme() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        document.getElementById("btn-theme").textContent = isDark ? "☀" : "☾";
+      }
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("meme_theme", isDark ? "light" : "dark"); } catch (_) {}
+        syncTheme();
+        gNan.redraw();
+      });
+
+      document.getElementById("btn-sound").addEventListener("click", () => {
+        const on = window.MemeAudio.toggle();
+        const b = document.getElementById("btn-sound");
+        b.textContent = on ? "🔊" : "🔇";
+        b.classList.toggle("on", on);
+      });
+
+      syncTheme();
+      applyShellLang();
+      switchTab("boss");
+    })();
+  </script>
+</body>
+</html>
